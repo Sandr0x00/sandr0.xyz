@@ -6,10 +6,10 @@ nohup:
 	@nohup ./run.sh &
 
 build-html:
-	./builder.py
+	uv run builder.py
 
 build-server:
-	go build -o server -v server.go
+	go build -o main -v main.go
 
 build: build-server build-html
 
