@@ -1,39 +1,28 @@
 #!/usr/bin/env python3
 
-import re
-from datetime import datetime
 import os
+import re
+from collections import defaultdict
+from datetime import datetime
 
 with open("access.log", "r") as f:
     log = f.read().splitlines()
 
-files = {}
-
 fmt = "%Y-%m"
 
 now = datetime.now().strftime(fmt)
-cur_month = None
-cur_file = None
 
-if not os.path.exists("logs"):
-    os.mkdir("logs")
+os.makedirs("logs", exist_ok=True)
 
 print(now)
-for l in log:
-    m = re.match(r"^.*\[(\d{2}/\w{3}/\d{4}:\d\d:\d\d:\d\d \+\d{4})\].*$", l)
+lines_by_month = defaultdict(list)
+for line in log:
+    m = re.match(r"^.*\[(\d{2}/\w{3}/\d{4}:\d\d:\d\d:\d\d \+\d{4})\].*$", line)
     assert m
     date = datetime.strptime(m.group(1), "%d/%b/%Y:%H:%M:%S %z")
-    month = date.strftime(fmt)
+    lines_by_month[date.strftime(fmt)].append(line)
 
-
-    if cur_month != month:
-        if cur_file:
-            cur_file.close()
-        cur_month = month
-        if cur_month == now:
-            cur_file = open("access.log", "w")
-        else:
-            cur_file = open(f"logs/access.{month}.log", "w")
-
-    cur_file.write(l)
-    cur_file.write("\n")
+for month, lines in lines_by_month.items():
+    path = "access.log" if month == now else f"logs/access.{month}.log"
+    with open(path, "w") as f:
+        f.writelines(f"{line}\n" for line in lines)

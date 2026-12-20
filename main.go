@@ -117,7 +117,7 @@ var calProxy = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		}
 		w.Header().Add("Content-Type", "text/html; charset=UTF-8")
 		w.Header().Add("Connection", "close")
-		fmt.Fprint(w, fmt.Sprintf("%s", body))
+		fmt.Fprint(w, string(body))
 	} else {
 		w.WriteHeader(http.StatusBadRequest)
 	}

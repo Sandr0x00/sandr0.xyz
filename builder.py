@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 
-import glob
 import os
 import pathlib
 import re
@@ -19,7 +18,7 @@ tmpl_env = jinja2.Environment(
 )
 output_dir = pathlib.Path("static")
 
-class Part():
+class Part:
 
     def __init__(self, id, title, data):
         self.id = id

@@ -10,3 +10,8 @@ dependencies = [
     "pillow>=11.3.0",
     "pygments>=2.19.2",
 ]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.8",
+]
