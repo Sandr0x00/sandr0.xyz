@@ -27,7 +27,7 @@ jobs:
         run: uvx ruff format --check
 
       - name: Set up Go
-        uses: actions/setup-go@v3
+        uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
 
