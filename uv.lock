@@ -186,8 +186,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "jinja2", specifier = ">=3.1.6" },
-    { name = "mistune", specifier = ">=3.1.4" },
-    { name = "pillow", specifier = ">=11.3.0" },
+    { name = "mistune", specifier = ">=3.2.0" },
+    { name = "pillow", specifier = ">=12.1.0" },
     { name = "pygments", specifier = ">=2.19.2" },
 ]
 
